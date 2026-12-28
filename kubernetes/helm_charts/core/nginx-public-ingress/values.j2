@@ -2801,11 +2801,6 @@ proxyconfig: |-
       #rewrite ^/discussions/(.*) /$1 break;
       proxy_pass $target;
   }
-    # ---- Real Time Survey: cb-ext-rts-service (join page + WebSocket) ----
-    # /rts -> /rts/ (the page connects to "ws" relative to its own address)
-    location = /rts {
-      return 301 /rts/;
-    }
     # WebSocket: /rts/ws -> service /ws (long-lived; the service pings every 20 s)
     location /rts/ws {
       set $target http://cb-ext-rts-service.{{ namespace }}.svc.cluster.local:{{ service_cb_ext_rts_port | d('8080') }};
