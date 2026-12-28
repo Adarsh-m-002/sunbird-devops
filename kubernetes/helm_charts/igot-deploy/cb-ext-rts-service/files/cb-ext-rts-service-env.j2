@@ -101,3 +101,6 @@ RTS_AUTH_IDENTITY=jwt
 redis.host={{cb_ext_rts_redis}}
 redis.port={{cb_ext_rts_redis_port}}
 redis.password={{ cb_ext_rts_redis_password | default('') }}
+
+rtsapi.limits.max-options=20
+rtsapi.limits.max-chars-by-type.TEXT=300
