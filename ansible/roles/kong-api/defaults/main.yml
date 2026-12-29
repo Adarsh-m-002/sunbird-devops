@@ -28527,6 +28527,24 @@ kong_apis:
       - name: request-size-limiting
         config.allowed_payload_size: "{{ medium_request_size_limit }}"
 
+  - name: eventBatchEnrollNgo
+    uris: "{{ event_prefix }}/ngo/batch/enroll"
+    upstream_url: "{{ lms_service_url }}/v2/ngo/event/enroll"
+    strip_uri: true
+    plugins:
+      - name: jwt
+      - name: cors
+      - "{{ statsd_pulgin }}"
+      - name: acl
+        config.whitelist:
+          - 'contentCreate'
+      - name: rate-limiting
+        config.policy: local
+        config.hour: "{{ medium_rate_limit_per_hour }}"
+        config.limit_by: credential
+      - name: request-size-limiting
+        config.allowed_payload_size: "{{ medium_request_size_limit }}"
+
   - name: dynamicCertificateGeneratorServiceNgo
     uris: "{{ certificate_generate_service_prefix }}/dynamic/v1/ngo/generate"
     upstream_url: "{{ certificate_generator_service_url }}/v1/ngo/certs/generate"
